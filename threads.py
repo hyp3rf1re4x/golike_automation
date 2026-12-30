@@ -22,7 +22,6 @@ BASE_W, BASE_H = 1080, 2340
 
 # Chỉ giữ lại ảnh dấu X đỏ popup lỗi
 DIR_SCREENSHOT = r"C:\Users\Admin\Desktop\automation\golike\screenshot"
-PATH_ICON_X_LOI = f"{DIR_SCREENSHOT}\\icon_x_loi.png"
 _OCR_READER = None
 
 
@@ -243,21 +242,6 @@ def xu_ly_captcha_hoan_thanh(d):
     wait_with_skip(100)
     return "done_manual"
 
-
-def check_popup_error():
-    """Kiểm tra popup 'Lỗi' (qua Text hoặc dấu X đỏ)."""
-    if d(text="Lỗi").exists(timeout=2) or d(textContains="Hệ thống không thể kiểm tra").exists(timeout=2):
-        print("[!] Phát hiện popup Lỗi (qua Text)!")
-        return True
-
-    pos_x = find_template_center(d, PATH_ICON_X_LOI, confidence=0.70)
-    if pos_x is not None:
-        print(f"[!] Phát hiện dấu X đỏ popup Lỗi tại {pos_x} (qua OpenCV)!")
-        return True
-
-    return False
-
-
 def check_het_jobs_va_dung():
     """Quét OCR tìm 'Hiện tại chưa có jobs mới'; nếu thấy bấm OK và trả về True để dừng."""
     if ocr_contains(d, ("Hiện tại chưa có jobs mới", "hien tai chua co job moi")):
@@ -470,15 +454,6 @@ def finish_job():
     cap_res = xu_ly_captcha_hoan_thanh(d)
     if cap_res == "done_manual":
         return True
-
-    if check_popup_error():
-        print("[x] Nhấn Hoàn thành bị LỖI! Tiến hành bấm OK...")
-        if d(text="OK").exists(timeout=3):
-            d(text="OK").click()
-        else:
-            tap_golike(d, "popup_ok", delay=2)
-        time.sleep(2)
-        return False
 
     return True
 
