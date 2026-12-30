@@ -4,7 +4,7 @@
 Nếu độ phân giải hay tỉ lệ màn hình khác so với thiết bị tham chiếu,  để cân lại vị trí các phím rồi sửa lại toạ độ các nút trong file coords.py để đảm bảo tool chạy tốt nhất.**
 
 ## Hướng dẫn sử dụng lần đầu:
-**Yêu cầu phần mềm: Python, càng mới càng tốt. Phiên bản mình đang dùng là 3.14.7.**\
+**Yêu cầu phần mềm: Python, càng mới càng tốt. Phiên bản mình đang dùng là 3.14.7.**
 
 **Windows:**
 - Cài đặt ADB: [ADB](https://dl.google.com/android/repository/platform-tools-latest-windows.zip), giải nén rồi trỏ Command Prompt vào folder platform-tools hoặc chạy `pip install adb` trên Comnmand Prompt.
